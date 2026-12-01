@@ -1,0 +1,29 @@
+{
+  "type": "module",
+  "dependencies": {
+    "@google/generative-ai": "^0.24.1",
+    "@langchain/classic": "^1.0.62",
+    "@langchain/community": "^1.1.29",
+    "@langchain/core": "^1.5.1",
+    "@langchain/google-genai": "^2.3.7",
+    "@langchain/textsplitters": "^1.0.2",
+    "dotenv": "^18.0.10",
+    "express": "^4.21.1",
+    "pdf-parse": "^2.4.5"
+  },
+  "devDependencies": {
+    "@types/express": "^4.17.21",
+    "@types/node": "^20.11.0",
+    "esbuild": "^0.28.2",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.3.3",
+    "undici": "^8.14.0"
+  },
+  "scripts": {
+    "dev": "ts-node ui/server.ts",
+    "build": "esbuild ui/public/app.ts --bundle --outfile=ui/public/app.js --target=es2015",
+    "start": "node ui/server.js",
+    "agent": "esbuild ui/server.ts --bundle --platform=node --format=esm --packages=external --outfile=ui/server.js && npm start",
+    "test:integration": "node --test ..\\tests\\tennisModel.integration.test.cjs"
+  }
+}
