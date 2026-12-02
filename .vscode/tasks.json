@@ -1,0 +1,27 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "build-agent",
+      "type": "shell",
+      "command": "npm",
+      "args": ["run", "agent"],
+      "cwd": "${workspaceFolder}/src",
+      "isBackground": false,
+      "problemMatcher": {
+        "pattern": {
+          "regexp": "^.*$",
+          "file": 1,
+          "location": 2,
+          "message": 3
+        },
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": "^.*npm run agent.*$",
+          "endsPattern": "^.*(?:listening|started|ready).*$"
+        }
+      }
+    }
+  ]
+}
+

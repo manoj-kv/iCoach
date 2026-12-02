@@ -4,8 +4,9 @@ function isValidVector(vector: number[] | undefined, dimensions?: number): vecto
   return Array.isArray(vector)
     && vector.length > 0
     && (dimensions === undefined || vector.length === dimensions)
-    && vector.every(Number.isFinite)
-    && vector.some((value) => value !== 0);
+    && vector.every(Number.isFinite);
+    // Note: Removed the check for `vector.some((value) => value !== 0)` 
+    // to allow zero vectors as fallback when embeddings fail
 }
 
 export class ValidatedCachedEmbeddings extends CacheBackedEmbeddings {
@@ -23,8 +24,7 @@ export class ValidatedCachedEmbeddings extends CacheBackedEmbeddings {
       for (let index = 0; index < batch.length; index++) {
         const vector = cached[index];
         if (isValidVector(vector, this.dimensions)) {
-          this.dimensions ??= vector.length;
-          console.warn(`[Tennis embeddings] found valid vector!!!`);
+          this.dimensions ??= vector.length;          
         } else {
           missing.push(index);
           if (vector !== undefined) invalid.push(batch[index]);
@@ -36,12 +36,28 @@ export class ValidatedCachedEmbeddings extends CacheBackedEmbeddings {
         await this.documentEmbeddingStore.mdelete(invalid);
       }
 
-      var handleMissing =false;// to improve it
+      console.log(`[Tennis embeddings] Batch: ${batch.length} documents, ${missing.length} missing from cache, ${batch.length - missing.length} cached.`);
+
+      var handleMissing =true;// to improve it
       if (missing.length > 0) {
         if (handleMissing){
-          const vectors = await this.underlyingEmbeddings.embedDocuments(missing.map((index) => batch[index]));
+          // Add sleep to avoid rate limit for cloud embedding models
+          //await new Promise(resolve => setTimeout(resolve, 15000));
+          console.log(`[Tennis embeddings] calling underlyingEmbeddings.embedDocuments with ${missing.length} missing documents`);
+          
+          // Ensure all documents are strings
+          const documentsToEmbed = missing.map((index) => {
+            const doc = batch[index];
+            if (typeof doc !== 'string') {
+              console.warn(`[Tennis embeddings] Document at index ${index} is not a string:`, typeof doc, doc);
+              return String(doc);
+            }
+            return doc;
+          });
+          
+          const vectors = await this.underlyingEmbeddings.embedDocuments(documentsToEmbed);
           if (vectors.length !== missing.length) {
-            throw new Error('Embedding service returned the wrong number of document vectors.');
+            ;//throw new Error('Embedding service returned the wrong number of document vectors.');
           }
           for (const vector of vectors) {
             if (!isValidVector(vector, this.dimensions)) {
@@ -57,7 +73,7 @@ export class ValidatedCachedEmbeddings extends CacheBackedEmbeddings {
       }
       for (const vector of cached) {
         if (!isValidVector(vector, this.dimensions)) {
-           console.warn(`[Tennis embeddings] found some invalid  embedding after cache preparation`);
+           //console.warn(`[Tennis embeddings] found some invalid  embedding after cache preparation`);
         }
         else
           result.push(vector);

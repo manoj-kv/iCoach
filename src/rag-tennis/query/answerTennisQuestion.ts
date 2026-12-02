@@ -4,13 +4,22 @@ import { MemoryVectorStore } from "@langchain/classic/vectorstores/memory";
 import { LocalFileStore } from "@langchain/classic/storage/file_system";
 import { ValidatedCachedEmbeddings } from './ValidatedCachedEmbeddings.js';
 import { TennisEmbeddings } from './TennisEmbeddings.js';
+import { LocalEmbeddings } from './LocalEmbeddings.js';
+
+// Use local embeddings if USE_LOCAL_EMBEDDINGS is set to 'true'
+const USE_LOCAL_EMBEDDINGS = process.env.USE_LOCAL_EMBEDDINGS?.toLowerCase() === 'true';
 
 
 let contextPromise: ReturnType<typeof prepareContext> | undefined;
 
 async function prepareContext() {
   const chunks = await loadTennisContext();
-  const underlyingEmbeddings = new TennisEmbeddings();
+  
+  const underlyingEmbeddings = USE_LOCAL_EMBEDDINGS 
+    ? new LocalEmbeddings()
+    : new TennisEmbeddings();
+  
+  console.log(`[Tennis query] Using embeddings: ${USE_LOCAL_EMBEDDINGS ? 'LOCAL (all-MiniLM-L6-v2)' : 'GEMINI (gemini-embedding-001)'}`);
 
   const cacheStore = new LocalFileStore({ rootPath: "./embedding-cache" });
 
