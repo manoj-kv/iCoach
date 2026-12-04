@@ -6,6 +6,7 @@
     "@langchain/community": "^1.1.29",
     "@langchain/core": "^1.5.1",
     "@langchain/google-genai": "^2.3.7",
+    "@langchain/tavily": "^1.2.1",
     "@langchain/textsplitters": "^1.0.2",
     "@xenova/transformers": "^2.6.0",
     "dotenv": "^18.0.10",
@@ -22,9 +23,10 @@
   },
   "scripts": {
     "dev": "ts-node ui/server.ts",
-    "build": "esbuild ui/public/app.ts --bundle --outfile=ui/public/app.js --target=es2015",
+    "build": "esbuild ui/public/app.ts --bundle --outfile=ui/public/app.js --target=es2015 && esbuild rag-tennis/scripts/calibrate.ts --bundle --platform=node --format=esm --packages=external --outfile=rag-tennis/scripts/calibrate.js",
     "start": "node ui/server.js",
     "agent": "esbuild ui/server.ts --bundle --platform=node --format=esm --packages=external --outfile=ui/server.js && npm start",
+    "calibrate": "npm run build && node rag-tennis/scripts/calibrate.js",
     "test:integration": "node --test ..\\tests\\tennisModel.integration.test.cjs"
   }
 }

@@ -18,7 +18,7 @@ export class LocalEmbeddings extends Embeddings {
   constructor() {
     super({});
     // Use absolute path - esbuild bundling can change __dirname
-    this.pythonScriptPath = 'C:\\mywork\\smart_calculator\\src\\rag-tennis\\embeddings_server.py';
+    this.pythonScriptPath = 'C:\\mywork\\iCoach\\src\\rag-tennis\\embeddings_server.py';
     this.pythonExecutable = 'C:\\mywork\\venv\\Scripts\\python.exe';
     console.log(`[LocalEmbeddings] Python: ${this.pythonExecutable}`);
     console.log(`[LocalEmbeddings] Script: ${this.pythonScriptPath}`);
