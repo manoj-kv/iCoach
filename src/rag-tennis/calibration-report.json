@@ -1,0 +1,173 @@
+{
+  "threshold": 0.675,
+  "embeddingModel": "all-MiniLM-L6-v2",
+  "calibratedAt": "2026-12-03T04:39:21.120Z",
+  "gap": {
+    "answerableFloor": 0.615,
+    "unanswerableCeiling": 0.736,
+    "margin": -0.121
+  },
+  "sampleSize": {
+    "answerable": 8,
+    "unanswerable": 5
+  },
+  "notes": "Overlap detected — LLM judge required as second gate.",
+  "allQueries": [
+    {
+      "question": "how many types of stretches are there",
+      "answerable": true,
+      "topScore": 0.643,
+      "allScores": [
+        0.643,
+        0.625,
+        0.62,
+        0.616,
+        0.605
+      ]
+    },
+    {
+      "question": "how to improve backhand in tennis",
+      "answerable": true,
+      "topScore": 0.746,
+      "allScores": [
+        0.746,
+        0.728,
+        0.727,
+        0.727,
+        0.726
+      ]
+    },
+    {
+      "question": "why does singles strategy matter",
+      "answerable": true,
+      "topScore": 0.615,
+      "allScores": [
+        0.615,
+        0.605,
+        0.582,
+        0.578,
+        0.572
+      ]
+    },
+    {
+      "question": "what is footwork in tennis",
+      "answerable": true,
+      "topScore": 0.659,
+      "allScores": [
+        0.659,
+        0.657,
+        0.653,
+        0.653,
+        0.641
+      ]
+    },
+    {
+      "question": "how to hit a topspin serve",
+      "answerable": true,
+      "topScore": 0.792,
+      "allScores": [
+        0.792,
+        0.743,
+        0.729,
+        0.695,
+        0.677
+      ]
+    },
+    {
+      "question": "what grip is recommended for a serve",
+      "answerable": true,
+      "topScore": 0.7,
+      "allScores": [
+        0.7,
+        0.655,
+        0.644,
+        0.63,
+        0.62
+      ]
+    },
+    {
+      "question": "how to improve my forehand",
+      "answerable": true,
+      "topScore": 0.768,
+      "allScores": [
+        0.768,
+        0.757,
+        0.75,
+        0.73,
+        0.73
+      ]
+    },
+    {
+      "question": "what are the key tennis techniques",
+      "answerable": true,
+      "topScore": 0.722,
+      "allScores": [
+        0.722,
+        0.715,
+        0.713,
+        0.713,
+        0.712
+      ]
+    },
+    {
+      "question": "who won AO 2025",
+      "answerable": false,
+      "topScore": 0.28,
+      "allScores": [
+        0.28,
+        0.265,
+        0.264,
+        0.263,
+        0.26
+      ]
+    },
+    {
+      "question": "who won Wimbledon 2024",
+      "answerable": false,
+      "topScore": 0.497,
+      "allScores": [
+        0.497,
+        0.487,
+        0.479,
+        0.399,
+        0.398
+      ]
+    },
+    {
+      "question": "what is the best racket brand",
+      "answerable": false,
+      "topScore": 0.492,
+      "allScores": [
+        0.492,
+        0.47,
+        0.453,
+        0.45,
+        0.44
+      ]
+    },
+    {
+      "question": "how much does a tennis coach cost",
+      "answerable": false,
+      "topScore": 0.736,
+      "allScores": [
+        0.736,
+        0.604,
+        0.601,
+        0.565,
+        0.56
+      ]
+    },
+    {
+      "question": "what is Djokovic's ranking",
+      "answerable": false,
+      "topScore": 0.597,
+      "allScores": [
+        0.597,
+        0.571,
+        0.548,
+        0.52,
+        0.503
+      ]
+    }
+  ]
+}

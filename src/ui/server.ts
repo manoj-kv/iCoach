@@ -3,6 +3,8 @@ import type { Request, Response } from 'express';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { runTennisAgent } from './tennisagent.js';
+//import { startMcpClient } from "../mcp_client/mcp_client.js";
+import { getMcpTools } from "../mcp_client/mcp_client.js";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -61,7 +63,16 @@ app.get('/', (req: Request, res: Response) => {
   res.sendFile(path.join(__dirname, 'public', 'index.html'));
 });
 
-// Start server
-app.listen(PORT, () => {
-  console.log(`i-Coah server running at http://localhost:${PORT}`);
-});
+async function startServer() {
+  try {
+    const tools = await getMcpTools();
+    console.log("🎾 Loaded MCP tools:", tools.map((t) => t.name));
+  } catch (err) {
+    console.error("Failed to start MCP client:", err);
+  }
+  app.listen(PORT, () => {
+    console.log(`i-Coah server running at http://localhost:${PORT}`);
+  });
+}
+
+startServer();
