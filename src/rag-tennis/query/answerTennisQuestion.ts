@@ -1,14 +1,6 @@
-import { tennisModel, webModel, searchTool } from '../index.js';
-import { loadTennisContext } from '../ingest/loadTennisContext.js';
-import { MemoryVectorStore } from "@langchain/classic/vectorstores/memory";
-import { LocalFileStore } from "@langchain/classic/storage/file_system";
-import { ValidatedCachedEmbeddings } from './ValidatedCachedEmbeddings.js';
-import { TennisEmbeddings } from './TennisEmbeddings.js';
-import { LocalEmbeddings } from './LocalEmbeddings.js';
-import { match } from 'assert';
+import { tennisModel} from '../index.js';
 import { createAgent } from "langchain";
 import { ToolMessage } from "@langchain/core/messages";
-import { createReactAgent } from "@langchain/langgraph/prebuilt";
 import { getMcpTools } from "../../../src/mcp_client/mcp_client.js";
 
 
@@ -24,7 +16,7 @@ export async function answerTennisQuestion( question: string): Promise<string> {
     model: tennisModel,
     tools,
     systemPrompt:
-      "You answer questions about tennis using ONLY the reference excerpts returned by the tennis_search_tennis_docs tool. Always call tennis_search_tennis_docs first before answering.",
+      "You answer questions about tennis. Always call tennis_search_tennis_docs first to check local PDF documents. If the local search returns no relevant excerpts or cannot answer the question, then use the tennis_search_web tool to find the answer on the internet.",
   });
 
   const result = await agent.invoke({
