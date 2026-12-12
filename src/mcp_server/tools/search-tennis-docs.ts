@@ -43,16 +43,18 @@ const searchDocsSchema = z.object({
 });
 
 async function searchTennisDocs({ query }: z.infer<typeof searchDocsSchema>) {
-  // 1. Call your existing PDF RAG retrieval function here
-   const retrievedContext = await ragSearchFunction(query);
-  console.error("Called searchTennisDocs by LLM");
- 
-  console.error("Sending retrievedContext to LLM");
+  console.error("Called searchTennisDocs tool");
+  const retrievedContext = await ragSearchFunction(query);
+  //console.error("[searchTennisDocs] retrievedContext:", retrievedContext);
+  const finalText = typeof retrievedContext === "string" ? retrievedContext : "";
+  console.error(`[searchTennisDocs] returning context | chars=${finalText.length}`);
+  //console.error(`[searchTennisDocs] Context length: ${finalText.length}`);
+  //console.error(`[searchTennisDocs] Returned context: ${JSON.stringify(finalText)}`);
   return {
     content: [
       {
         type: "text" as const,
-        text: retrievedContext,
+        text: finalText,
       },
     ],
   };
@@ -80,12 +82,12 @@ async function ragSearchFunction(question: string){
       } else {
         console.error('[Tennis query] Using existing PDF context (loading or cached).');
       }
-    
+      let context = "";
       const vectorStore = await contextPromise;
       const scored = await vectorStore.similaritySearchWithScore(question, 10);
       const topScore = scored.length > 0 ? scored[0][1] : 0;
       if (scored.some(([, score]) => !Number.isFinite(score))) {
-        throw new Error('PDF retrieval returned a non-finite similarity score.');
+        return context;//throw new Error('PDF retrieval returned a non-finite similarity score.');
       }
       for (const [doc, score] of scored) {
         console.error(`score=${score.toFixed(3)} page=${doc.metadata.page ?? doc.metadata.loc?.pageNumber} source=${doc.metadata.source}`);
@@ -95,11 +97,9 @@ async function ragSearchFunction(question: string){
      
       console.log(`[ragSearchFunction] socre and lengh = ${scored} ${matches.length}`);
       if (matches.length === 0) {
-        return 'Try rephrasing your question.';
+        return context;
       }
-    
-      var response;
-      var context;
+      
       if (topScore > 0.60){
         console.error(`[ragSearchFunction] preparing context)`);
         context = matches
@@ -107,6 +107,8 @@ async function ragSearchFunction(question: string){
           `[${index + 1}] (${doc.metadata.source}, p. ${doc.metadata.page ?? doc.metadata.loc?.pageNumber ?? "?"})\n${doc.pageContent}`
         )
         .join('\n\n---\n\n');
+        console.error(`[ragSearchFunction] context prepared | matches=${matches.length} | chars=${context.length}`);
     }
+    console.error(`[ragSearchFunction] returning context | chars=${context.length}`);
     return context;
 }
